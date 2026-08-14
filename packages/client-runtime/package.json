@@ -1,0 +1,34 @@
+{
+  "name": "@dsh-desktop/client-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Main-process connection layer: DesktopConnection (official AbstractApiClient subclass) + connect/reconnect controller",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test src/mapping.test.ts",
+    "smoke": "node dist/smoke.js"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-client-connection": "0.1.0-rc.6",
+    "@deepseek-ai/dsh-host-apiproxy": "0.1.0-rc.6",
+    "@deepseek-ai/dsh-llm": "0.1.0-rc.6",
+    "@deepseek-ai/dsh-session": "0.1.0-rc.6",
+    "@dsh-desktop/protocol": "workspace:*",
+    "ws": "^8.21.0",
+    "zod": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.12",
+    "typescript": "^5.5.0"
+  }
+}

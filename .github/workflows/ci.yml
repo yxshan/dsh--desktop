@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests (protocol mapping / chat reducer)
+        run: pnpm test
+
+      - name: Electron-vite build
+        run: pnpm --filter dsh-desktop-app build
+
+  # Live protocol contract tests need a running dsh web — run manually:
+  #   pnpm --filter @dsh-desktop/client-runtime build
+  #   node packages/client-runtime/dist/smoke.js            # read-only
+  #   SMOKE_SEND=1 node packages/client-runtime/dist/smoke.js  # + one send

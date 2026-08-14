@@ -1,0 +1,19 @@
+{
+  "name": "dsh-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-platform desktop client for DeepSeek Harness (see docs/ADR-001)",
+  "scripts": {
+    "dev": "pnpm --filter dsh-desktop-app dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "dist": "pnpm --filter dsh-desktop-app dist",
+    "preview": "pnpm --filter dsh-desktop-app preview"
+  },
+  "devDependencies": {
+    "pnpm": "^11.21.0",
+    "tsx": "^4.23.12",
+    "typescript": "^5.5.0"
+  }
+}

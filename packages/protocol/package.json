@@ -1,0 +1,22 @@
+{
+  "name": "@dsh-desktop/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "IPC contract shared between Electron main and renderer (single source of truth for channels and types)",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

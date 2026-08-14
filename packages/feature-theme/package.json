@@ -1,0 +1,25 @@
+{
+  "name": "@dsh-desktop/feature-theme",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Theme: light/dark/system + accent color, applied via CSS variables",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@dsh-desktop/plugin-core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

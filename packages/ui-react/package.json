@@ -1,0 +1,25 @@
+{
+  "name": "@dsh-desktop/ui-react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Renderer UI: React components + Zustand store (M2+)",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@dsh-desktop/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}
